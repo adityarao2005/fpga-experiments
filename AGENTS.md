@@ -7,18 +7,25 @@ later work may explore cryptographic primitives and concurrent computation.
 
 ## Preferred architecture
 
-- Prefer a Rust application on the hard ARM Cortex-A9 HPS, initially under
-  Linux, communicating with custom Verilog/SystemVerilog accelerators through
-  memory-mapped HPS-to-FPGA bridges.
-- Nios II or another soft processor is an exploratory alternative, not the
-  default. Keep compute cores separable from the processor-facing interface.
-- Use the lightweight bridge for control/status registers and small initial
-  transfers. Introduce buffered bulk transfers or DMA only after a working,
-  measured baseline exists.
-- Use the separate USB-to-UART connection for initial host communication;
-  Ethernet is a candidate for larger transfers. Keep USB-Blaster/JTAG available
-  for programming and debugging. Verify connector details against the board
-  revision before giving physical setup instructions.
+- Phase 1: run bare-metal Rust firmware on a Nios V soft processor in the
+  FPGA fabric. Program the matching hardware design with Quartus, then load
+  and run a compatible RISC-V ELF with `niosv-download`. Select the Rust ISA,
+  ABI, startup code, and linker memory map from the actual Nios V system.
+- Phase 2: run a Rust CLI on the hard ARM Cortex-A9 HPS under embedded Linux
+  (Debian is a candidate), controlling the same accelerator RTL through
+  memory-mapped HPS-to-FPGA bridges. Start with a board-matched microSD boot
+  image; Linux is loaded by the HPS boot chain, not flashed into the CPU.
+- Keep compute cores and their register contract separable from the processor
+  interface. Nios V and HPS have distinct CPU-visible address maps; accelerator
+  MMIO registers are not ordinary RAM. Nios II is not the Phase 1 target.
+- Use direct Nios V MMIO in Phase 1 and the lightweight HPS bridge for
+  control/status and small initial transfers in Phase 2. Introduce buffered
+  bulk transfers or DMA only after a working, measured baseline exists.
+- Use USB-Blaster/JTAG for FPGA programming and Nios V ELF download/debug.
+  Phase 1 console output requires a peripheral connected to Nios V, such as
+  JTAG UART. Use the separate HPS USB-to-UART connection for Linux bring-up;
+  Ethernet is a candidate for larger transfers. Verify connector details
+  against the board revision before giving physical setup instructions.
 
 ## Implementation principles
 
@@ -47,7 +54,7 @@ later work may explore cryptographic primitives and concurrent computation.
 
 ## Repository conventions
 
-The repository starts empty. Introduce directories and tooling only as needed;
+The repository is in the documentation/planning stage. Introduce directories and tooling only as needed;
 likely areas are hardware, Rust software, simulation, and documentation.
 Document exact Quartus/Platform Designer, simulator, Rust target, Linux image,
 and board revision when selected. Do not claim builds, timing closure, or board
