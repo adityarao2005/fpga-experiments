@@ -1,0 +1,32 @@
+# Rust
+# Quartus compilation databases and outputs
+/hardware/**/db/
+/hardware/**/incremental_db/
+/hardware/**/output_files/
+/hardware/**/simulation/
+/hardware/**/greybox_tmp/
+
+# Quartus local GUI state
+*.qws
+*.qdf
+*.qmsg
+*.srf
+
+# Explicit destination for generated Platform Designer/IP files
+/hardware/**/generated/
+
+# Simulator/build outputs
+/sim/build/
+/sim/work/
+/sim/transcript
+/sim/vsim.wlf
+/sim/modelsim.ini
+*.vcd
+*.fst
+
+# Editor and OS temporary files
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
