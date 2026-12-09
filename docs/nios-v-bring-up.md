@@ -89,23 +89,17 @@ deliberately. A generated vendor BSP describes the system but is not itself a
 Rust runtime. If linking BSP C code, match its ISA/ABI and satisfy its startup,
 linker, and library requirements without duplicating initialization.
 
-The following is a **build template**, after creating `software/niosv-app`
-with the startup/runtime/linker integration above. It is not runnable against
-the current documentation-only repository. Example for an RV32I-compatible
-configuration:
+Build the current RV32IM firmware from the `software` workspace:
 
 ```sh
-rustup target add riscv32i-unknown-none-elf
-cd software/niosv-app
-cargo build --release --target riscv32i-unknown-none-elf
+rustup target add riscv32im-unknown-none-elf
+cd software
+cargo xtask build
 ```
 
-Configure the crate to use the selected linker script/runtime and a bare-metal
-panic strategy (typically `panic = "abort"`). Keep those settings in version
-control. The default output is an ELF, even though Cargo normally gives it no
-`.elf` suffix. Its path depends on the package/binary name:
-`target/riscv32i-unknown-none-elf/release/<binary-name>` relative to the crate.
-No raw-binary conversion is needed for the ELF downloader.
+The task builds `niosv-app` and copies the ELF unchanged to
+`software/target/riscv32im-unknown-none-elf/release/niosv-app.elf`.
+Check the target and linker memory map against the generated hardware design.
 
 Inspect the ELF with the installed RISC-V `readelf`/`objdump` tools: confirm
 ELF32 RISC-V, ISA attributes/ABI, entry point, loadable segment addresses, and
@@ -116,7 +110,19 @@ board execution test.
 ## 4. Program hardware, then download and start firmware
 
 Open the Nios V command shell/environment supplied by the selected Quartus
-installation. Check tool availability and release-specific options:
+installation. Run the tasks from `software`, with the vendor tools on `PATH`.
+Use `jtagconfig` to identify your cable and FPGA position. The indices below
+are examples. Pass tool-specific options after `download` or `console`.
+
+```powershell
+cargo xtask program 'C:\path\to\design.sof' 1 1
+# Run the console in a second shell from the same directory.
+cargo xtask console
+# Back in the first shell, load and run the ELF from the last xtask build.
+cargo xtask download
+```
+
+For direct tool usage, check release-specific options:
 
 ```sh
 niosv-download --help
