@@ -1,0 +1,115 @@
+Info: Starting: Create block symbol file (.bsf)
+Info: qsys-generate C:\Users\adity\VS_Code_Projects\fpga-experiments\hardware\nios_system.qsys --block-symbol-file --output-directory=C:\Users\adity\VS_Code_Projects\fpga-experiments\hardware\nios_system --family="Cyclone V" --part=5CSEMA5F31C6
+Progress: Loading hardware/nios_system.qsys
+Progress: Reading input file
+Progress: Adding LEDs [altera_avalon_pio 25.1]
+Progress: Parameterizing module LEDs
+Progress: Adding clk_0 [clock_source 25.1]
+Progress: Parameterizing module clk_0
+Progress: Adding intel_niosv_g_0 [intel_niosv_g 4.0.0]
+Progress: Parameterizing module intel_niosv_g_0
+Progress: Adding jtag_uart_0 [altera_avalon_jtag_uart 25.1]
+Progress: Parameterizing module jtag_uart_0
+Progress: Adding onchip_memory2_0 [altera_avalon_onchip_memory2 25.1]
+Progress: Parameterizing module onchip_memory2_0
+Progress: Adding switches [altera_avalon_pio 25.1]
+Progress: Parameterizing module switches
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Warning: nios_system.intel_niosv_g_0: No peripheral regions have been defined.  If your design contains any peripherals such as UART, PIO, DMA, etc, they must be placed within a periperhal region.
+Warning: nios_system.intel_niosv_g_0: Properties (associatedClock) have been set on interface reset - in composed mode these are ignored
+Info: nios_system.jtag_uart_0: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: nios_system.switches: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: qsys-generate succeeded.
+Info: Finished: Create block symbol file (.bsf)
+Info: 
+Info: Starting: Create HDL design files for synthesis
+Info: qsys-generate C:\Users\adity\VS_Code_Projects\fpga-experiments\hardware\nios_system.qsys --synthesis=VERILOG --output-directory=C:\Users\adity\VS_Code_Projects\fpga-experiments\hardware\nios_system\synthesis --family="Cyclone V" --part=5CSEMA5F31C6
+Progress: Loading hardware/nios_system.qsys
+Progress: Reading input file
+Progress: Adding LEDs [altera_avalon_pio 25.1]
+Progress: Parameterizing module LEDs
+Progress: Adding clk_0 [clock_source 25.1]
+Progress: Parameterizing module clk_0
+Progress: Adding intel_niosv_g_0 [intel_niosv_g 4.0.0]
+Progress: Parameterizing module intel_niosv_g_0
+Progress: Adding jtag_uart_0 [altera_avalon_jtag_uart 25.1]
+Progress: Parameterizing module jtag_uart_0
+Progress: Adding onchip_memory2_0 [altera_avalon_onchip_memory2 25.1]
+Progress: Parameterizing module onchip_memory2_0
+Progress: Adding switches [altera_avalon_pio 25.1]
+Progress: Parameterizing module switches
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Warning: nios_system.intel_niosv_g_0: No peripheral regions have been defined.  If your design contains any peripherals such as UART, PIO, DMA, etc, they must be placed within a periperhal region.
+Warning: nios_system.intel_niosv_g_0: Properties (associatedClock) have been set on interface reset - in composed mode these are ignored
+Info: nios_system.jtag_uart_0: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: nios_system.switches: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: nios_system: Generating "nios_system" for QUARTUS_SYNTH
+Info: LEDs: Starting RTL generation for module 'nios_system_LEDs'
+Info: LEDs:   Generation command is [exec cmd /c {set LC_ALL=C&& C:/altera_standard/25.1std/quartus/bin64/perl/bin/perl.exe -I C:/altera_standard/25.1std/quartus/bin64/perl/lib -I C:/altera_standard/25.1std/quartus/sopc_builder/bin/europa -I C:/altera_standard/25.1std/quartus/sopc_builder/bin -I C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_LEDs --dir=C:/Users/adity/AppData/Local/Temp/alt0796_5718851407580510325.dir/0002_LEDs_gen/ --quartus_dir=C:/altera_standard/25.1std/quartus --verilog --config=C:/Users/adity/AppData/Local/Temp/alt0796_5718851407580510325.dir/0002_LEDs_gen//nios_system_LEDs_component_configuration.pl --do_build_sim=0}]
+Info: LEDs: Done RTL generation for module 'nios_system_LEDs'
+Info: LEDs: "nios_system" instantiated altera_avalon_pio "LEDs"
+Info: intel_niosv_g_0: "nios_system" instantiated intel_niosv_g "intel_niosv_g_0"
+Info: jtag_uart_0: "nios_system" instantiated altera_avalon_jtag_uart "jtag_uart_0"
+Info: onchip_memory2_0: Starting RTL generation for module 'nios_system_onchip_memory2_0'
+Info: onchip_memory2_0:   Generation command is [exec cmd /c {set LC_ALL=C&& C:/altera_standard/25.1std/quartus/bin64/perl/bin/perl.exe -I C:/altera_standard/25.1std/quartus/bin64/perl/lib -I C:/altera_standard/25.1std/quartus/sopc_builder/bin/europa -I C:/altera_standard/25.1std/quartus/sopc_builder/bin -I C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=nios_system_onchip_memory2_0 --dir=C:/Users/adity/AppData/Local/Temp/alt0796_5718851407580510325.dir/0004_onchip_memory2_0_gen/ --quartus_dir=C:/altera_standard/25.1std/quartus --verilog --config=C:/Users/adity/AppData/Local/Temp/alt0796_5718851407580510325.dir/0004_onchip_memory2_0_gen//nios_system_onchip_memory2_0_component_configuration.pl --do_build_sim=0}]
+Info: onchip_memory2_0: Done RTL generation for module 'nios_system_onchip_memory2_0'
+Info: onchip_memory2_0: "nios_system" instantiated altera_avalon_onchip_memory2 "onchip_memory2_0"
+Info: switches: Starting RTL generation for module 'nios_system_switches'
+Info: switches:   Generation command is [exec cmd /c {set LC_ALL=C&& C:/altera_standard/25.1std/quartus/bin64/perl/bin/perl.exe -I C:/altera_standard/25.1std/quartus/bin64/perl/lib -I C:/altera_standard/25.1std/quartus/sopc_builder/bin/europa -I C:/altera_standard/25.1std/quartus/sopc_builder/bin -I C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- C:/altera_standard/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=nios_system_switches --dir=C:/Users/adity/AppData/Local/Temp/alt0796_5718851407580510325.dir/0005_switches_gen/ --quartus_dir=C:/altera_standard/25.1std/quartus --verilog --config=C:/Users/adity/AppData/Local/Temp/alt0796_5718851407580510325.dir/0005_switches_gen//nios_system_switches_component_configuration.pl --do_build_sim=0}]
+Info: switches: Done RTL generation for module 'nios_system_switches'
+Info: switches: "nios_system" instantiated altera_avalon_pio "switches"
+Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_002: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_003: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_004: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_005: Inserting error_adapter: error_adapter_0
+Info: mm_interconnect_0: "nios_system" instantiated altera_mm_interconnect "mm_interconnect_0"
+Info: irq_mapper: "nios_system" instantiated altera_irq_mapper "irq_mapper"
+Info: rst_controller: "nios_system" instantiated altera_reset_controller "rst_controller"
+Info: niosv_reset_controller: "Generating: niosv_reset_controller"
+Info: hart: "intel_niosv_g_0" instantiated intel_niosv_g_unit "hart"
+Info: timer_module: "intel_niosv_g_0" instantiated intel_niosv_timer_msip "timer_module"
+Info: dbg_mod: "intel_niosv_g_0" instantiated intel_niosv_dbg_mod "dbg_mod"
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/niosv_ram.sv
+Info: irq_mapper: "intel_niosv_g_0" instantiated altera_irq_mapper "irq_mapper"
+Info: intel_niosv_g_0_data_manager_translator: "mm_interconnect_0" instantiated altera_merlin_axi_translator "intel_niosv_g_0_data_manager_translator"
+Info: jtag_uart_0_avalon_jtag_slave_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "jtag_uart_0_avalon_jtag_slave_translator"
+Info: intel_niosv_g_0_data_manager_agent: "mm_interconnect_0" instantiated altera_merlin_axi_master_ni "intel_niosv_g_0_data_manager_agent"
+Info: jtag_uart_0_avalon_jtag_slave_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "jtag_uart_0_avalon_jtag_slave_agent"
+Info: jtag_uart_0_avalon_jtag_slave_agent_rsp_fifo: "mm_interconnect_0" instantiated altera_avalon_sc_fifo "jtag_uart_0_avalon_jtag_slave_agent_rsp_fifo"
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_avalon_sc_fifo.v
+Info: router: "mm_interconnect_0" instantiated altera_merlin_router "router"
+Info: router_002: "mm_interconnect_0" instantiated altera_merlin_router "router_002"
+Info: router_004: "mm_interconnect_0" instantiated altera_merlin_router "router_004"
+Info: router_005: "mm_interconnect_0" instantiated altera_merlin_router "router_005"
+Info: intel_niosv_g_0_instruction_manager_wr_limiter: "mm_interconnect_0" instantiated altera_merlin_traffic_limiter "intel_niosv_g_0_instruction_manager_wr_limiter"
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_avalon_sc_fifo.v
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: jtag_uart_0_avalon_jtag_slave_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "jtag_uart_0_avalon_jtag_slave_burst_adapter"
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_avalon_st_pipeline_stage.sv
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: cmd_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: cmd_demux_002: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux_002"
+Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: cmd_mux_001: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux_001"
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: rsp_demux_001: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux_001"
+Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_mux_002: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux_002"
+Info: Reusing file C:/Users/adity/VS_Code_Projects/fpga-experiments/hardware/nios_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: niosv_reset_controller: "hart" instantiated intel_niosv_g_unit "niosv_reset_controller"
+Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: nios_system: Done "nios_system" with 35 modules, 148 files
+Info: qsys-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+ <debug showDebugMenu="0" />
+ <systemtable filter="All Interfaces">
+  <columns>
+   <connections preferredWidth="111" />
+   <irq preferredWidth="34" />
+  </columns>
+ </systemtable>
+ <library
+   expandedCategories="Project,Library/Basic Functions/On Chip Memory,Library/Basic Functions,Library/Interface Protocols/Serial,Library/Interface Protocols,Library,Library/Processors and Peripherals,Library/Processors and Peripherals/Peripherals,Library/Processors and Peripherals/Embedded Processors" />
+ <window width="2262" height="1350" x="-11" y="-11" />
+</preferences>
