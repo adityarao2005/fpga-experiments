@@ -18,3 +18,6 @@ opt-level = "s"
 name = "niosv-app"
 path = "src/main.rs"
 test = false
+
+[build-dependencies]
+roxmltree = "0.21.2"

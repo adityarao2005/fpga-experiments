@@ -99,7 +99,12 @@ cargo xtask build
 
 The task builds `niosv-app` and copies the ELF unchanged to
 `software/target/riscv32im-unknown-none-elf/release/niosv-app.elf`.
-Check the target and linker memory map against the generated hardware design.
+The Cargo build generates `memory.x` and the Rust base and span constants in
+`OUT_DIR` from `hardware/nios_system.sopcinfo`. The linker layout in
+`software/niosv-app/memory.x.in` uses the on-chip RAM shared by the Nios V
+instruction and data managers. Peripheral constants use the data manager map.
+After changing the Platform Designer system, regenerate the `.sopcinfo` and
+use the `.sof` built from that same design.
 
 Inspect the ELF with the installed RISC-V `readelf`/`objdump` tools: confirm
 ELF32 RISC-V, ISA attributes/ABI, entry point, loadable segment addresses, and
