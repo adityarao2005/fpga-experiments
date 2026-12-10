@@ -6,13 +6,23 @@ fn main() {
     panic!("niosv-app requires the bare-metal Nios V target");
 }
 
+pub mod peripherals;
+pub mod hardware;
+pub mod mmio;
+
 #[cfg(target_os = "none")]
 mod firmware {
     use core::panic::PanicInfo;
     use riscv_rt::entry;
 
+    use crate::{hardware::LEDS_BASE, peripherals::pio::Pio};
+
     #[entry]
     fn main() -> ! {
+        let mut leds = unsafe { Pio::new(LEDS_BASE) };
+
+        leds.write(0xFF);
+
         loop {
             core::hint::spin_loop();
         }
