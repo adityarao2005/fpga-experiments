@@ -1,9 +1,10 @@
 use roxmltree::{Document, Node};
-use std::{env, fs, path::PathBuf};
+use std::{env, fmt::Write, fs, path::PathBuf};
 
 const SOPCINFO: &str = "../../hardware/nios_system.sopcinfo";
 const MEMORY_TEMPLATE: &str = "memory.x.in";
 const CPU: &str = "intel_niosv_g_0";
+const CPU_CLOCK: &str = "embeddedsw.dts.params.clock-frequency";
 
 #[derive(Debug, PartialEq, Eq)]
 struct AddressRange {
@@ -26,6 +27,13 @@ fn generate() -> Result<(), Box<dyn std::error::Error>> {
     let cpu = named_child(system, "module", CPU)?;
     let instruction = named_child(cpu, "interface", "instruction_manager")?;
     let data = named_child(cpu, "interface", "data_manager")?;
+    let clock = assignment(cpu, CPU_CLOCK)?;
+    // Platform Designer may append a C-style unsigned integer suffix.
+    let clock_hz = number(clock.strip_suffix(['u', 'U']).unwrap_or(clock))
+        .map_err(|error| format!("{CPU} {CPU_CLOCK}: {error}"))?;
+    if clock_hz == 0 {
+        return Err(format!("{CPU} clock frequency must be greater than zero").into());
+    }
 
     let reset_slave = assignment(cpu, "embeddedsw.configuration.resetSlave")?;
     let ram = memory_block(instruction, reset_slave)?;
@@ -59,15 +67,14 @@ fn generate() -> Result<(), Box<dyn std::error::Error>> {
     let memory = fs::read_to_string(MEMORY_TEMPLATE)?
         .replace("@RAM_BASE@", &format!("{:#010x}", ram.base))
         .replace("@RAM_LENGTH@", &format!("{ram_length:#x}"));
-    let mut hardware =
-        String::from("// Generated from the Nios V data manager in nios_system.sopcinfo.\n");
+    let mut hardware = String::from("// Generated from nios_system.sopcinfo.\n");
+    writeln!(hardware, "pub const CPU_CLOCK_HZ: u32 = {clock_hz};")?;
     for (symbol, interface) in [
         ("LEDS", "LEDs.s1"),
         ("SWITCHES", "switches.s1"),
         ("JTAG_UART", "jtag_uart_0.avalon_jtag_slave"),
+        ("MACHINE_TIMER", "intel_niosv_g_0.timer_sw_agent"),
     ] {
-        use std::fmt::Write;
-
         let block = memory_block(data, interface)?;
         writeln!(
             hardware,
