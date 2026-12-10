@@ -15,16 +15,15 @@ mod firmware {
     use core::panic::PanicInfo;
     use riscv_rt::entry;
 
-    use crate::{hardware::LEDS_BASE, peripherals::pio::Pio};
+    use crate::{hardware::{LEDS_BASE, SWITCHES_BASE}, peripherals::pio::Pio};
 
     #[entry]
     fn main() -> ! {
         let mut leds = unsafe { Pio::new(LEDS_BASE) };
-
-        leds.write(0xFF);
+        let switches = unsafe { Pio::new(SWITCHES_BASE) };
 
         loop {
-            core::hint::spin_loop();
+            leds.write(switches.read());
         }
     }
 
