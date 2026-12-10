@@ -109,18 +109,28 @@ board execution test.
 
 ## 4. Program hardware, then download and start firmware
 
-Open the Nios V command shell/environment supplied by the selected Quartus
-installation. Run the tasks from `software`, with the vendor tools on `PATH`.
-Use `jtagconfig` to identify your cable and FPGA position. The indices below
-are examples. Pass tool-specific options after `download` or `console`.
+From `software`, copy `xtask.local.properties.example` to
+`xtask.local.properties` and set `quartus_root` to your local installation.
+The local file is ignored by Git. Alternatively, run the tasks in the Nios V
+command shell with the vendor tools on `PATH`.
+
+Use `cargo xtask jtag` to see your cable number, the FPGA's position in the
+chain, and the Nios V and JTAG UART nodes. The example programming indices
+below may differ for your chain. Save the SOF path and programming indices
+in the local file if you want to run just `cargo xtask program`.
 
 ```powershell
-cargo xtask program 'C:\path\to\design.sof' 1 1
+cargo xtask jtag
+cargo xtask program --sof '../hardware/output_files/niosv_base.sof' --cable 1 --device 2
 # Run the console in a second shell from the same directory.
 cargo xtask console
 # Back in the first shell, load and run the ELF from the last xtask build.
 cargo xtask download
 ```
+
+With one Nios V core and one JTAG UART, let `download` and `console`
+auto-detect their targets. Use `cargo xtask download --help` or
+`cargo xtask console --help` for explicit selectors.
 
 For direct tool usage, check release-specific options:
 

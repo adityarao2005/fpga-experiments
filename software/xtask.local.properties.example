@@ -1,0 +1,9 @@
+# Quartus installation directory containing quartus, niosv, and riscfree.
+# Paths can contain spaces. Do not wrap them in quotes.
+quartus_root=C:/altera_standard/25.1std
+
+# Optional defaults for 'cargo xtask program' only.
+# Relative paths here are relative to the software directory.
+sof=../hardware/output_files/niosv_base.sof
+cable=1
+device=2
